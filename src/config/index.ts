@@ -10,6 +10,8 @@ const config = {
     connectionString: process.env.DATABASE_URL as string,
     port: process.env.PORT || 5000,
 
+    nodeEnv: process.env.NODE_ENV || "development",
+
     jwt: {
         secret: process.env.JWT_ACCESS_SECRET as string,
         refreshSecret: process.env.JWT_REFRESH_SECRET as string,

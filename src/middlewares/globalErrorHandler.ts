@@ -1,4 +1,5 @@
 import { ErrorRequestHandler } from "express";
+import config from "../config/index.js";
 
 const globalErrorHandler: ErrorRequestHandler = (
   err,
@@ -18,8 +19,8 @@ const globalErrorHandler: ErrorRequestHandler = (
   res.status(statusCode).json({
     success: false,
     message,
-    error: process.env.NODE_ENV === "development" ? err : undefined,
-    stack: process.env.NODE_ENV === "development"
+    error: config.nodeEnv === "development" ? err : undefined,
+    stack: config.nodeEnv === "development"
       ? err.stack
       : undefined
   });

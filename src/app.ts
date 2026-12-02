@@ -1,0 +1,37 @@
+import express, { Application } from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+
+import config from "./config/index.js";
+
+import notFound from "./middlewares/notFound.js";
+import globalErrorHandler from "./middlewares/globalErrorHandler.js";
+
+const app: Application = express();
+
+app.use(helmet());
+
+app.use(cors({
+  origin: config.frontendUrl,
+  credentials: true
+}));
+
+app.use(morgan("dev"));
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "RentNest API is running!"
+  });
+});
+
+
+app.use(notFound);
+
+
+app.use(globalErrorHandler);
+
+export default app;

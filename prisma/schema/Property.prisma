@@ -1,0 +1,40 @@
+model Property {
+    id          String @id @default(uuid())
+    title       String
+    description String @db.Text
+
+    rent Decimal @db.Decimal(10, 2)
+
+    address String
+    city    String
+    state   String?
+    country String  @default("Bangladesh")
+
+    bedrooms  Int
+    bathrooms Int
+    areaSqft  Int
+
+    amenities String[] @default([])
+    images    String[] @default([])
+
+    status PropertyStatus @default(AVAILABLE)
+
+    landlordId String
+    categoryId String
+
+    landlord User     @relation(fields: [landlordId], references: [id], onDelete: Restrict)
+    category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+    rentalRequests RentalRequest[]
+    reviews        Review[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([landlordId])
+    @@index([categoryId])
+    @@index([city])
+    @@index([rent])
+    @@index([status])
+    @@map("properties")
+}

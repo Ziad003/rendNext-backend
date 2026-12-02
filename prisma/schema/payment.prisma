@@ -1,0 +1,24 @@
+model Payment {
+    id String @id @default(uuid())
+
+    rentalRequestId String
+    transactionId   String? @unique
+
+    amount   Decimal @db.Decimal(10, 2)
+    currency String  @default("BDT")
+
+    provider PaymentProvider
+    status   PaymentStatus   @default(PENDING)
+
+    paidAt     DateTime?
+    paymentUrl String?
+
+    rentalRequest RentalRequest @relation(fields: [rentalRequestId], references: [id], onDelete: Restrict)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([rentalRequestId])
+    @@index([status])
+    @@map("payments")
+}

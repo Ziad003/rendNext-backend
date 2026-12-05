@@ -10,6 +10,13 @@ const register=catchAsync(async(req:Request,res:Response,next:NextFunction)=>{
 
 });
 
+const login=catchAsync(async(req:Request,res:Response,next:NextFunction)=>{
+    const result=await AuthService.login(req.body);
+
+    sendResponse(res,200,"Login successfull!",result)
+});
+
 export const AuthController={
-    register
+    register,
+    login
 }

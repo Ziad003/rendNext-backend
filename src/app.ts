@@ -7,6 +7,7 @@ import config from "./config/index.js";
 
 import notFound from "./middlewares/notFound.js";
 import globalErrorHandler from "./middlewares/globalErrorHandler.js";
+import { AuthRouter } from "./modules/auth/auth.route.js";
 
 const app: Application = express();
 
@@ -28,6 +29,8 @@ app.get("/", (req, res) => {
     });
 });
 
+
+app.use("/api/auth",AuthRouter)
 
 app.use(notFound);
 

@@ -112,6 +112,22 @@ const login = async (payload: LoginInput) => {
     };
 };
 
+const getme=async(userId:string)=>{
+    const user=await prisma.user.findUnique({
+        where:{
+            id:userId
+        },
+        omit:{
+            password:true
+        }
+    })
+
+    if(!user){
+        throw new ApiError(400,"User not found!")
+    }
+
+    return user;
+}
 
 
 export const AuthService = {

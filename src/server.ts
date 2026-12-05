@@ -7,36 +7,36 @@ import { prisma } from "./lib/prisma.js";
 const PORT = config.port;
 
 const main = async () => {
-  try {
-    await prisma.$connect();
+    try {
+        await prisma.$connect();
 
-    console.log("Connected to the database successfully.");
+        console.log("Connected to the database successfully.");
 
-    const server = app.listen(PORT, () => {
-      console.log(`RentNest server running on port ${PORT}`);
-    });
+        const server = app.listen(PORT, () => {
+            console.log(`RentNest server running on port ${PORT}`);
+        });
 
-    const gracefulShutdown = async () => {
-      console.log("Shutting down server...");
+        const gracefulShutdown = async () => {
+            console.log("Shutting down server...");
 
-      server.close(async () => {
-        await prisma.$disconnect();
+            server.close(async () => {
+                await prisma.$disconnect();
 
-        console.log("Database disconnected.");
-        process.exit(0);
-      });
-    };
+                console.log("Database disconnected.");
+                process.exit(0);
+            });
+        };
 
-    process.on("SIGINT", gracefulShutdown);
-    process.on("SIGTERM", gracefulShutdown);
+        process.on("SIGINT", gracefulShutdown);
+        process.on("SIGTERM", gracefulShutdown);
 
-  } catch (error) {
-    console.error("Error starting server:", error);
+    } catch (error) {
+        console.error("Error starting server:", error);
 
-    await prisma.$disconnect().catch(console.error);
+        await prisma.$disconnect().catch(console.error);
 
-    process.exit(1);
-  }
+        process.exit(1);
+    }
 };
 
 main();

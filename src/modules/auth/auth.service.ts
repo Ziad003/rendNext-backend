@@ -1,0 +1,64 @@
+import bcrypt from "bcryptjs";
+import { prisma } from "../../lib/prisma.js";
+import ApiError from "../../utils/ApiError.js";
+import config from "../../config/index.js";
+
+type RegisterInput={
+    name:string;
+    email:string;
+    password:string;
+    phone?:string;
+    role?:"TENANT"|"LANDLORD";
+}
+
+const register =async (payload:RegisterInput)=>{
+    const{name,email,password,phone,role}=payload;
+
+    if(!name || !email || !password){
+        throw new ApiError(400, "Name, email and password are required!");
+    }
+
+    if(password.length<8){
+        throw new ApiError(400,"Password must be at least 8 characters!")
+    }
+
+    const existingUser=await prisma.user.findUnique({
+        where:{
+            email
+        }
+    })
+
+    if(existingUser){
+        throw new ApiError(409,"Email already exists!")
+    }
+
+    const hashedPassword=await bcrypt.hash(
+        password,
+        config.bcryptSaltRounds
+    )
+
+    const user=await prisma.user.create({
+        data:{
+            name,
+            email,
+            password:hashedPassword,
+            phone,
+            role:role || "TENANT"
+        }
+    })
+
+    const userDetails=await prisma.user.findFirstOrThrow({
+        where:{
+            email
+        },
+        omit:{
+            password:true
+        },
+        include:{
+            properties:true
+        }
+    })
+    
+    return userDetails;
+
+}

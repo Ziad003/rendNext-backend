@@ -10,11 +10,11 @@ import globalErrorHandler from "./middlewares/globalErrorHandler.js";
 
 const app: Application = express();
 
-app.use(helmet());
+// app.use(helmet());
 
 app.use(cors({
-  origin: config.frontendUrl,
-  credentials: true
+    origin: config.frontendUrl,
+    credentials: true
 }));
 
 app.use(morgan("dev"));
@@ -22,10 +22,10 @@ app.use(morgan("dev"));
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "RentNest API is running!"
-  });
+    res.status(200).json({
+        success: true,
+        message: "RentNest API is running!"
+    });
 });
 
 

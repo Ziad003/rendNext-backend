@@ -62,3 +62,7 @@ const register =async (payload:RegisterInput)=>{
     return userDetails;
 
 }
+
+export const AuthService={
+    register
+}

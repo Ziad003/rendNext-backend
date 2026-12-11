@@ -132,5 +132,6 @@ const getme=async(userId:string)=>{
 
 export const AuthService = {
     register,
-    login
+    login,
+    getme
 }

@@ -8,6 +8,9 @@ import config from "./config/index.js";
 import notFound from "./middlewares/notFound.js";
 import globalErrorHandler from "./middlewares/globalErrorHandler.js";
 import { AuthRouter } from "./modules/auth/auth.route.js";
+import cookieParser from "cookie-parser";
+import { AccessTokenGenRouter } from "./modules/accessTokenGen/tokenGen.router.js";
+
 
 const app: Application = express();
 
@@ -18,6 +21,7 @@ app.use(cors({
     credentials: true
 }));
 
+app.use(cookieParser())
 app.use(morgan("dev"));
 
 app.use(express.json());
@@ -30,7 +34,8 @@ app.get("/", (req, res) => {
 });
 
 
-app.use("/api/auth",AuthRouter)
+app.use("/api/auth", AuthRouter)
+app.use("/api/access-token", AccessTokenGenRouter);
 
 app.use(notFound);
 

@@ -38,7 +38,7 @@ const deleteProperty=catchAsync(async(req:Request,res:Response)=>{
     sendResponse(res,200,"Property delete successfully",result)
 });
 
-export const PropertyCon={
+export const PropertyController={
     createProperty,
     getAllProperties,
     getSingleProperty,

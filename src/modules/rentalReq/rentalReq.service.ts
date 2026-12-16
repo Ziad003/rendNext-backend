@@ -1,5 +1,5 @@
 import { Prisma } from "../../generated/prisma/client.js";
-import { PropertyStatus, RentalStatus } from "../../generated/prisma/enums.js";
+import { PropertyStatus, RentalStatus, Role } from "../../generated/prisma/enums.js";
 import { prisma } from "../../lib/prisma.js";
 import ApiError from "../../utils/ApiError.js";
 
@@ -92,7 +92,7 @@ const where: Prisma.RentalRequestWhereInput =
 const updateRentalStatus= async(
   id:string,
   userId: string,
-  role:string,
+  role:Role,
   nextStatus: RentalStatus
 )=>{
   const request = await prisma.rentalRequest.findUnique({

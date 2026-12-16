@@ -12,7 +12,7 @@ import cookieParser from "cookie-parser";
 import { AccessTokenGenRouter } from "./modules/accessTokenGen/tokenGen.router.js";
 import { CategoryRouter } from "./modules/category/category.route.js";
 import { PropertyRouter } from "./modules/property/property.route.js";
-import { RentalRequestRouter } from "./modules/rentalReq/rentalReq.res.js";
+import { RentalRequestRouter } from "./modules/rentalReq/rentalReq.router.js";
 
 
 const app: Application = express();
